@@ -1,6 +1,7 @@
 ---
 name: repo-security-audit
 description: "Use when auditing any repository (public or private), accepting PRs, or preparing to make a repository public. Inspect trust boundaries, credentials, CI, releases, and publication surfaces; report evidence and unknowns without making changes."
+version: 1.0.0
 ---
 
 # Repository security review
