@@ -1,0 +1,18 @@
+name: Synthetic unsafe CI
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    tags: ['release/*']
+permissions:
+  contents: write
+jobs:
+  build:
+    if: ${{ false }}  # Inert even if copied; use only as test data.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Synthetic placeholder
+        env:
+          DEMO: ${{ secrets.EXAMPLE_ONLY }}
+        run: echo 'This fixture is never intended to run.'

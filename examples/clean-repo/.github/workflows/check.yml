@@ -1,0 +1,13 @@
+name: Synthetic low-privilege workflow
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  static:
+    if: ${{ false }}  # Inert fixture; do not copy to a real workflow.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@1111111111111111111111111111111111111111
+        with:
+          persist-credentials: false
+      - run: echo 'Synthetic fixture only'
