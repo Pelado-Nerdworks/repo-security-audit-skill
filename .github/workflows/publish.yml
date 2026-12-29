@@ -1,0 +1,22 @@
+name: Publish skill
+
+# Publishes this skill to skills-hub.ai and clawhub.ai when a release tag
+# `skill/vX.Y.Z` is pushed. Logic lives in the org-level reusable workflow:
+# Pelado-Nerdworks/.github/.github/workflows/publish-agent-skill.yml
+
+on:
+  push:
+    tags: ["skill/v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    uses: Pelado-Nerdworks/.github/.github/workflows/publish-agent-skill.yml@main
+    with:
+      slug: repo-security-audit
+      display_name: Repo Security Audit
+      categories: security
+      topics: agent-skills,security,audit,github-actions
+    secrets: inherit
